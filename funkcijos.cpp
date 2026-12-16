@@ -111,7 +111,7 @@ void GeneruotiFaila(const string& failas, int kiek) {
 
     for (int i = 0; i < kiek; i++) {
         Studentas A = GeneruotiStudenta(i + 1);
-        out << left << setw(16) << A.vardas() << setw(20) << A.pavarde(); 
+        out << left << setw(16) << A.vardas() << setw(20) << A.pavarde();
         for (int j = 0; j < 15; j++) {
             out << right << setw(6) << GeneruotiPazymi();
         }
@@ -130,10 +130,10 @@ bool nuskaitymas(std::vector<Studentas>& grupe, const std::string& failas) {
     while (std::getline(in, eilute)) {
         if (eilute.empty()) continue;
         std::istringstream ss(eilute);
-        
+
         Studentas A;
-        ss >> A; 
-        
+        ss >> A;
+
         if (!A.vardas().empty()) {
             grupe.push_back(A);
         }
@@ -152,10 +152,10 @@ bool nuskaitymas(std::list<Studentas>& grupe, const std::string& failas) {
     while (std::getline(in, eilute)) {
         if (eilute.empty()) continue;
         std::istringstream ss(eilute);
-        
+
         Studentas A;
-        ss >> A; 
-        
+        ss >> A;
+
         if (!A.vardas().empty()) {
             grupe.push_back(A);
         }
@@ -171,7 +171,7 @@ void kategorijos(vector<Studentas>& grupe, vector<Studentas>& nabageliai, vector
     kietiakai.reserve(grupe.size());
 
     for (const auto &a : grupe) {
-        if (a.galVid() < 5.0) { 
+        if (a.galVid() < 5.0) {
             nabageliai.push_back(a);
         } else {
             kietiakai.push_back(a);
@@ -191,7 +191,7 @@ void kategorijos(const std::list<Studentas>& grupe,
     kietiakai.clear();
 
     for (auto it = grupe.begin(); it != grupe.end(); ++it) {
-        if (it->galVid() < 5.0) { 
+        if (it->galVid() < 5.0) {
             nabageliai.push_back(*it);
         } else {
             kietiakai.push_back(*it);
@@ -207,7 +207,7 @@ void IsvestiIFaila(const string& failas, const vector<Studentas>& grupe, bool ro
 
     out << fixed << setprecision(2);
     for (int i = 0; i < (int)grupe.size(); i++) {
-        out << left << setw(16) << grupe[i].vardas() << setw(20) << grupe[i].pavarde() << right << setw(20); 
+        out << left << setw(16) << grupe[i].vardas() << setw(20) << grupe[i].pavarde() << right << setw(20);
         if (rodytiVid) {
             out << grupe[i].galVid();
         } else {
@@ -223,7 +223,7 @@ void IsvestiIFaila(const std::string& failas, const std::list<Studentas>& grupe,
     out << fixed << setprecision(2);
 
     for (auto it = grupe.begin(); it != grupe.end(); ++it) {
-        out << left << setw(16) << it->vardas() << setw(20) << it->pavarde() << right << setw(20); 
+        out << left << setw(16) << it->vardas() << setw(20) << it->pavarde() << right << setw(20);
         if (rodytiVid) {
             out << it->galVid();
         } else {
@@ -250,7 +250,7 @@ void output(const vector<Studentas>& grupe, int limit, bool rodytiVid, bool rody
 
     cout << fixed << setprecision(2);
     for (int i = 0; i < n; i++) {
-        cout << left << setw(16) << grupe[i].vardas() << setw(20) << grupe[i].pavarde();       
+        cout << left << setw(16) << grupe[i].vardas() << setw(20) << grupe[i].pavarde();
         if (rodytiVid) cout << right << setw(20) << grupe[i].galVid();
         if (rodytiMed) cout << right << setw(20) << grupe[i].galMed();
         cout << "\n";
@@ -264,7 +264,7 @@ void split_1_vector(vector<Studentas>& grupe, vector<Studentas>& v, vector<Stude
     k.reserve(grupe.size());
 
     for (const auto& a : grupe) {
-        if (a.galVid() < 5.0) { 
+        if (a.galVid() < 5.0) {
             v.push_back(a);
         } else {
             k.push_back(a);
@@ -277,7 +277,7 @@ void split_1_list(list<Studentas>& grupe, list<Studentas>& v, list<Studentas>& k
     k.clear();
 
     for (const auto& a : grupe) {
-        if (a.galVid() < 5.0) { 
+        if (a.galVid() < 5.0) {
             v.push_back(a);
         } else {
             k.push_back(a);
@@ -289,10 +289,10 @@ void split_2_vector(vector<Studentas>& grupe, vector<Studentas>& v) {
     v.clear();
 
     sort(grupe.begin(), grupe.end(), [](const Studentas& a, const Studentas& b) {
-        return a.galVid() > b.galVid(); 
+        return a.galVid() > b.galVid();
     });
 
-    while (!grupe.empty() && grupe.back().galVid() < 5.0) { 
+    while (!grupe.empty() && grupe.back().galVid() < 5.0) {
         v.push_back(grupe.back());
         grupe.pop_back();
     }
@@ -302,10 +302,10 @@ void split_2_list(list<Studentas>& grupe, list<Studentas>& v) {
     v.clear();
 
     grupe.sort([](const Studentas& a, const Studentas& b) {
-        return a.galVid() > b.galVid(); 
+        return a.galVid() > b.galVid();
     });
 
-    while (!grupe.empty() && grupe.back().galVid() < 5.0) { 
+    while (!grupe.empty() && grupe.back().galVid() < 5.0) {
         v.push_back(grupe.back());
         grupe.pop_back();
     }
@@ -314,7 +314,7 @@ void split_2_list(list<Studentas>& grupe, list<Studentas>& v) {
 void split_3_vector(vector<Studentas>& grupe, vector<Studentas>& v) {
     v.clear();
     auto it = std::partition(grupe.begin(), grupe.end(), [](const Studentas& a) {
-        return a.galVid() < 5.0; 
+        return a.galVid() < 5.0;
     });
 
     v.assign(grupe.begin(), it);
@@ -325,7 +325,7 @@ void split_3_list(list<Studentas>& grupe, list<Studentas>& v) {
     v.clear();
 
     auto it = std::partition(grupe.begin(), grupe.end(), [](const Studentas& a) {
-        return a.galVid() < 5.0; 
+        return a.galVid() < 5.0;
     });
 
     v.assign(grupe.begin(), it);
@@ -334,7 +334,7 @@ void split_3_list(list<Studentas>& grupe, list<Studentas>& v) {
 }
 
 std::istream& operator>>(std::istream& is, Studentas& s) {
-    is >> s.vardas() >> s.pavarde();
+    is >> s.vardas_ >> s.pavarde_;
 
     std::vector<int> tempPaz;
     int x;
@@ -350,8 +350,8 @@ std::istream& operator>>(std::istream& is, Studentas& s) {
 }
 
 std::ostream& operator<<(std::ostream& os, const Studentas& s) {
-    os << std::left << std::setw(16) << s.vardas() 
-       << std::setw(20) << s.pavarde() 
+    os << std::left << std::setw(16) << s.vardas()
+       << std::setw(20) << s.pavarde()
        << std::right << std::setw(20) << std::fixed << std::setprecision(2) << s.galVid();
     return os;
 }
