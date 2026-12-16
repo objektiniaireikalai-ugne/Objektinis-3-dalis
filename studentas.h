@@ -79,7 +79,7 @@ public:
     inline int egzaminas() const { return egzaminas_; }
     inline double galVid() const { return galutinis_vidurkis_; }
     inline double galMed() const { return galutinis_mediana_; }
-    
+
     std::istream& readStudent(std::istream& is);
 
     friend std::istream& operator>>(std::istream& is, Studentas& s);
