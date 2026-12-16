@@ -334,7 +334,7 @@ void split_3_list(list<Studentas>& grupe, list<Studentas>& v) {
 }
 
 std::istream& operator>>(std::istream& is, Studentas& s) {
-    is >> s.vardas_ >> s.pavarde_;
+    is >> s.vardas() >> s.pavarde();
 
     std::vector<int> tempPaz;
     int x;
