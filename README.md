@@ -14,7 +14,7 @@ Ankstesnių versijų istorija ir efektyvumo tyrimai pateikti pagrindinėje repoz
 
 ## Diegimas
 
-1. Atsisiųskite `setup.exe` iš šios repozitorijos.
+1. Atsisiųskite `setup.exe` iš aplanko [`installer`](installer/setup.exe).
 2. Paleiskite `setup.exe` (Windows paprašys administratoriaus teisių).
 3. Programa automatiškai įdiegiama į:
    `C:\Program Files\VU\Ugne-Segzdaviciute\`
